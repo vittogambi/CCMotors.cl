@@ -147,46 +147,69 @@ body {
   user-select: none;
   overflow: hidden;
   animation: fadeIn 0.6s ease-in-out;
+  flex-wrap: wrap; /* para mejor responsive */
 }
+
+/* Contenedor del carrusel */
 .img {
-  flex: 1;
+  flex: 1 1 60%;
   max-width: 60%;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
   transition: box-shadow 0.3s ease;
-}
-.contenido-lateral {
-  flex: 1;
-  max-width: 40%;
-  /* ... */
+  height: 400px; /* altura fija para consistencia */
+  position: relative;
 }
 
-
+/* Hover efecto sombra */
 .img:hover {
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.12);
 }
 
+/* Imagen del carrusel */
+.carousel-inner img {
+  width: 100%;
+  height: 400px; /* igual que contenedor para que mantengan tamaño */
+  object-fit: cover; /* recorta sin deformar */
+  border-radius: 12px;
+  display: block;
+}
+
+/* Botones del carousel, mejor tamaño y contraste */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: drop-shadow(0 0 2px rgba(0,0,0,0.7));
+  width: 40px;
+  height: 40px;
+}
 
 /* Contenido lateral */
 .contenido-lateral {
-  flex: 1;
-  max-width: 40%;
-  font-family: 'Segoe UI', sans-serif;
+  flex: 1 1 35%;
+  max-width: 35%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   color: #eee;
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  padding: 10px 0;
+  gap: 18px;
+  padding: 10px 20px;
+  background-color: #222;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  min-height: 400px; /* igual alto que la imagen */
 }
 
+/* Título */
 .contenido-lateral h1#tituloAuto {
   font-weight: 700;
-  font-size: 1.9rem;
+  font-size: 2rem;
   color: #f0f0f0;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
+  margin-bottom: 0;
 }
 
+/* Badges */
 .badges-container {
   margin: 10px 0;
 }
@@ -194,39 +217,47 @@ body {
 .badge-custom {
   background: #292929;
   color: #e0e0e0;
-  padding: 5px 12px;
+  padding: 6px 14px;
   border-radius: 9999px;
-  font-size: 0.85rem;
-  margin-right: 6px;
-  font-weight: 500;
-  box-shadow: none;
+  font-size: 0.9rem;
+  margin-right: 8px;
+  font-weight: 600;
   border: 1px solid #3a3a3a;
+  cursor: default;
+  user-select: none;
+  transition: background-color 0.3s ease;
 }
 
 .badge-custom:hover {
   background-color: #333;
 }
 
+/* Precio */
 .precio {
   font-weight: 700;
-  font-size: 1.5rem;
+  font-size: 1.7rem;
   color: #ff4e4e;
-  letter-spacing: 0.03em;
-  margin: 10px 0 15px 0;
+  letter-spacing: 0.04em;
+  margin: 10px 0 20px 0;
 }
 
+/* Descripción */
 .descripcion {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: #ccc;
   line-height: 1.5;
   max-height: 130px;
   overflow-y: auto;
-  padding-right: 10px;
+  padding-right: 12px;
+  user-select: text;
+  scrollbar-width: thin;
+  scrollbar-color: #444 transparent;
 }
 
 .descripcion::-webkit-scrollbar {
   width: 6px;
 }
+
 .descripcion::-webkit-scrollbar-thumb {
   background-color: #444;
   border-radius: 10px;
@@ -262,36 +293,39 @@ body {
 /* Botones */
 .botones-container {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
 .botones-container a.btn {
-  padding: 10px 18px;
+  padding: 12px 22px;
   background-color: #ff4e4e;
   color: #fff;
   text-decoration: none;
-  border-radius: 8px;
-  font-weight: 600;
+  border-radius: 10px;
+  font-weight: 700;
   text-align: center;
-  box-shadow: 0 4px 12px rgba(255, 78, 78, 0.3);
+  box-shadow: 0 5px 18px rgba(255, 78, 78, 0.4);
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .botones-container a.btn:hover {
   background-color: #ff6666;
-  box-shadow: 0 8px 20px rgba(255, 78, 78, 0.4);
+  box-shadow: 0 10px 28px rgba(255, 78, 78, 0.6);
 }
 
 .botones-container a.btn.btn-volver {
   background-color: #444;
-  box-shadow: 0 3px 8px rgba(100, 100, 100, 0.4);
+  box-shadow: 0 4px 12px rgba(100, 100, 100, 0.5);
 }
 
 .botones-container a.btn.btn-volver:hover {
   background-color: #666;
-  box-shadow: 0 5px 12px rgba(136, 136, 136, 0.5);
+  box-shadow: 0 6px 16px rgba(136, 136, 136, 0.6);
 }
+
+
+
 
       .footer {
   font-family: 'Barlow', sans-serif;
@@ -549,85 +583,6 @@ body {
       z-index: 1100;
     }
 
-   .contenedor-principal {
-    flex-direction: column;
-    max-width: 95%;
-    margin: 20px auto;
-    padding: 15px;
-  }
-
-  .img {
-    max-width: 100%;
-    margin-bottom: 20px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-  }
-
-  .contenido-lateral {
-    max-width: 100%;
-    padding: 0;
-  }
-
-  .precio {
-    font-size: 1.3rem;
-  }
-
-  .contenido-lateral h1#tituloAuto {
-    font-size: 1.5rem;
-  }
-
-.botones-container {
-  display: flex;
-  flex-wrap: wrap; /* Para que puedan ir a la siguiente línea si no hay espacio */
-  gap: 8px; /* Espacio entre botones */
-  justify-content: center; /* Centrar los botones */
-}
-
-.botones-container a.btn {
-  min-width: 80px; /* Ancho mínimo para que no se achiquen demasiado */
-  flex-grow: 1; /* Para que crezcan y ocupen el espacio disponible */
-  padding: 10px 0;
-  text-align: center;
-  font-size: 0.95rem;
-  border-radius: 6px;
-  background-color: var(--color-red);
-  color: white;
-  text-decoration: none;
-  user-select: none;
-  transition: background-color 0.3s ease;
-}
-
-.botones-container a.btn:hover,
-.botones-container a.btn:focus {
-  background-color: #9e1a1a;
-  outline: none;
-}
-
-
-  /* Scrollbar un poco más grande para facilidad en móvil */
-  .descripcion::-webkit-scrollbar {
-    width: 8px;
-  }
-   .footer-content {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .footer-redes .redes-iconos {
-    justify-content: center;
-    margin-top: 10px;
-  }
-
-  .footer-botones .botones {
-    justify-content: center;
-  }
-
-  .footer-mapa iframe {
-    height: 200px;
-  }
-
-  .footer-titulo {
-    margin-top: 20px;
-  }
 }
 
 @media (max-width: 415px) {
@@ -714,79 +669,107 @@ body {
     z-index: 1100;
   }
 
-  /* Contenedor principal */
+  
+}
+
+
+
+/* Estilos base que ya tienes (no repetir) */
+
+/* Media Query para pantallas hasta 1024px (tablets grandes, landscape) */
+@media (max-width: 1024px) {
   .contenedor-principal {
-    flex-direction: column;
+    flex-wrap: wrap;
     max-width: 95%;
-    margin: 15px auto;
-    padding: 12px;
+    margin: 30px auto;
   }
 
-  /* Imágenes adaptadas */
+  .img, .contenido-lateral {
+    max-width: 100%;
+    flex: none;
+  }
+
   .img {
-    max-width: 100%;
-    margin-bottom: 15px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+    height: 350px;
+    margin-bottom: 20px;
   }
 
-  /* Contenido lateral */
+  .carousel-inner img {
+    height: 350px;
+  }
+
   .contenido-lateral {
-    max-width: 100%;
-    padding: 0;
-  }
-
-  /* Texto y títulos */
-  .precio {
-    font-size: 1.1rem;
-  }
-
-  .contenido-lateral h1#tituloAuto {
-    font-size: 1.3rem;
-  }
-
-  /* Botones: ocupan ancho completo y con buen padding */
-  .botones-container {
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .botones-container {
-    flex-direction: row; /* Para que queden en fila pero con espacio */
-    flex-wrap: wrap; /* Para que no se amontonen y pasen a la siguiente línea si hace falta */
-    gap: 8px;
-    justify-content: center;
-  }
-
-  .botones-container a.btn {
-    min-width: 70px; /* Ajusta según el contenido */
-    padding: 10px 0;
-    font-size: 0.9rem;
-  }
-
-  /* Footer para móvil */
-  .footer-content {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .footer-redes .redes-iconos {
-    justify-content: center;
-    margin-top: 8px;
-  }
-
-  .footer-botones .botones {
-    justify-content: center;
-  }
-
-  .footer-mapa iframe {
-    height: 180px;
-  }
-
-  .footer-titulo {
-    margin-top: 15px;
+    min-height: auto;
+    padding: 20px;
   }
 }
 
+/* Media Query para pantallas hasta 768px (tablets vertical y móviles grandes) */
+@media (max-width: 768px) {
+  .contenedor-principal {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .img, .contenido-lateral {
+    max-width: 100%;
+    flex: none;
+  }
+
+  .img {
+    height: 300px;
+    margin-bottom: 15px;
+  }
+
+  .carousel-inner img {
+    height: 300px;
+  }
+
+  .contenido-lateral {
+    padding: 18px 15px;
+  }
+
+  .contenido-lateral h1#tituloAuto {
+    font-size: 1.8rem;
+  }
+
+  .precio {
+    font-size: 1.4rem;
+  }
+}
+
+/* Media Query para pantallas hasta 375px (iPhone SE y móviles pequeños) */
+@media (max-width: 375px) {
+  .contenedor-principal {
+    padding: 10px;
+  }
+
+  .img {
+    height: 220px;
+    margin-bottom: 12px;
+  }
+
+  .carousel-inner img {
+    height: 220px;
+  }
+
+  .contenido-lateral {
+    padding: 15px 12px;
+  }
+
+  .contenido-lateral h1#tituloAuto {
+    font-size: 1.5rem;
+  }
+
+  .precio {
+    font-size: 1.2rem;
+  }
+
+  .botones-container a.btn {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+}
 
 /* Efecto mágico en enlaces del nav */
 nav a {
@@ -1068,8 +1051,7 @@ nav a:focus {
         <span class="visually-hidden">Next</span>
       </button>
     </div>
-    <!-- Extras debajo del carrusel -->
-    <ul class="extras-list" id="listaExtras"></ul>
+
   </section>
 
   <section class="contenido-lateral">
@@ -1176,7 +1158,7 @@ nav a:focus {
     
     const autos = {
       "subaru-wrx-azul": { //SUBARU AZUL
-        nombre: "SUBARU WRX TS / AÑO 2024 / 23.000 KM", 
+        nombre: "SUBARU WRX TS 2024 / 23.000 KM", 
         imagenes: [
           "images/SUBARU/wrx1.png",
           "images/SUBARU/wrx2.png",
@@ -1189,7 +1171,7 @@ nav a:focus {
         descripcion: "Motor 2.4L turbo de 271 HP, tracción AWD y caja CVT. Suspensión deportiva, llantas aro 18, frenos ventilados. Interior con asientos deportivos, climatizador dual, pantalla táctil de 11.6, Apple CarPlay/Android Auto. Sistema EyeSight con frenado autónomo y control crucero adaptativo.",
         precio: "$36.490.000 CLP",
 
-        caja: "Automática",
+        caja: "Automatico",
         combustible: "Bencina",
         extras: [
           "Suspensión deportiva",
@@ -1217,7 +1199,7 @@ nav a:focus {
         ],
         descripcion: "Motor 2.4L turbo de 271 HP, tracción AWD y caja CVT. Suspensión deportiva, llantas aro 18, frenos ventilados. Interior con asientos deportivos, climatizador dual, pantalla táctil de 11.6, Apple CarPlay/Android Auto. Sistema EyeSight con frenado autónomo y control crucero adaptativo.",
         precio: "$36.490.000 CLP",
-        caja: "Automática",
+        caja: "Automatico",
         combustible: "Bencina",
         extras: [
           "Sensor de estacionamiento",
@@ -1245,7 +1227,7 @@ nav a:focus {
         ],
         descripcion: "Equipada con un eficiente motor 1.5 L BlueHDi diésel, esta versión ofrece un equilibrio ideal entre rendimiento y bajo consumo. Incluye climatizador bi-zona para mayor confort, asiento del conductor con memoria y un elegante techo panorámico que aporta luminosidad al interior. La pantalla táctil incorpora navegación GPS y es compatible con Apple CarPlay y Android Auto, permitiendo una conectividad fluida. El sistema de audio Focal brinda una experiencia sonora premium. En materia de seguridad, destaca por su frenado autónomo de emergencia y control de estabilidad, garantizando una conducción más segura en todo momento.",
         precio: "$26.290.000 CLP",
-        caja: "Automática",
+        caja: "Automatico",
         combustible: "Diesel",
         extras: [
           "Tracción integral",
@@ -1272,7 +1254,7 @@ nav a:focus {
         ],
         descripcion: "Este modelo cuenta con un motor 2.0 y tracción 4x4, ideal para enfrentar distintos tipos de terreno con confianza. Viene equipado con neumáticos nuevos y láminas de seguridad para mayor protección. Incluye sunroof, que aporta una experiencia de conducción más agradable y luminosa. Además, ofrece conectividad con Apple CarPlay y Android Auto, permitiendo acceder fácilmente a tus aplicaciones y funciones desde la pantalla del vehículo.",
         precio: "$39.990.000 CLP",
-        caja: "Automática",
+        caja: "Automatico",
         combustible: "Bencina",
         extras: [
           "AWD",
@@ -1303,7 +1285,7 @@ nav a:focus {
         ],
         descripcion: "El vehículo cuenta con transmisión automática, ha tenido un único dueño, y dispone de puerto USB y entrada auxiliar para mayor comodidad y conectividad.",
         precio: "$11.990.000 CLP",
-        caja: "Automática",
+        caja: "Automatico",
         combustible: "Bencina",
         extras: [
           "Unico dueño",
@@ -1330,7 +1312,7 @@ nav a:focus {
         precio: "$11.990.000 CLP",
         kilometros: "130.000 km",
         año: "2016",
-        caja: "Automática",
+        caja: "Automatico",
         combustible: "Bencina",
         extras: [
           "Motor 1.6",
@@ -1356,7 +1338,7 @@ nav a:focus {
         ],
         descripcion: "Este vehículo cuenta con un motor de 2.0 litros que ofrece un buen equilibrio entre potencia y eficiencia. Además, está equipado con un moderno sistema de infoentretenimiento que facilita el acceso a diversas funciones multimedia para una experiencia de manejo más cómoda y entretenida. También incluye conectividad USB, lo que permite conectar dispositivos externos fácilmente para reproducir música, cargar tu teléfono o transferir datos mientras conduces.",
         precio: "$18.690.000 CLP",
-        caja: "Automática",
+        caja: "Automatico",
         combustible: "Bencina",
         extras: [
           "Conectividad USB",
@@ -1379,7 +1361,7 @@ nav a:focus {
         descripcion: "Motor 2.5 litros potente y eficiente. Tracción 4x4 para mejor estabilidad en todo terreno. Asientos de cuero que brindan confort y estilo. Climatizador automático para mantener la temperatura ideal. Techo solar panorámico que aporta luz natural. Cámara de retroceso para facilitar el estacionamiento.",
         precio: "$9.590.000. CLP",
 
-        caja: "Automática",
+        caja: "Automatico",
         combustible: "Bencina",
         extras: [
           "Conectividad USB",
