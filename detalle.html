@@ -607,8 +607,12 @@ body {
 
   .img,
   .carousel-inner img {
-    height: 300px;
+    width: 100%;
+    height: auto;       /* ajusta altura automáticamente */
+    max-height: 600px;  /* límite de altura opcional */
     margin-bottom: 15px;
+    object-fit: contain; /* mantiene toda la imagen visible */
+    border-radius: 12px;
   }
 
   .contenido-lateral {
@@ -767,7 +771,8 @@ body {
     <div class="precio" id="precioAuto"></div>
     <div class="descripcion" id="descripcionAuto"></div>
     <div class="botones-container" id="botonesDebajoImagen"></div>
-  </section>
+</section>
+
 </div>
 
 <div class="cinta-pagos">
