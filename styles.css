@@ -1,0 +1,571 @@
+/* ESTILOS GENERALES */
+:root {
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+  --color-red: #B22222;
+  /* rojo oscuro firebrick */
+  --color-gray-light: #CCCCCC;
+  --font-main: 'Barlow', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+   background-color: #111111;
+  color: var(--color-white);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+header {
+  background-color: #111;
+  color: #fff;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid #333;
+  z-index: 1000;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.logo-text .sub {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+nav {
+  display: flex;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  transition: background 0.3s ease;
+}
+
+nav a:hover {
+  background-color: #333;
+}
+
+/* HAMBURGER MENU */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background-color: red;
+  /* menú hamburguesa rojo */
+  border: none;
+  padding: 0.5rem;
+  border-radius: 6px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+.hero {
+  background-color: #ffffff;
+  height: 50vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  color: #000000a6;
+  margin-bottom: 1.5rem;
+  letter-spacing: 4px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.fade-on-scroll {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: opacity, transform;
+}
+
+.btn-primary:hover {
+  background-color: #8b1a1a;
+}
+
+.btn-primary {
+  padding: 0.8rem 2.5rem;
+  background: rgb(0, 0, 0);
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  user-select: none;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: #fff8f8;
+  color: #000000;
+  outline: none;
+  box-shadow: 0 0 25px #ccc6c6;
+}
+
+.section-title {
+  margin: 4rem 0 2rem;
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 5px;
+  background: linear-gradient(90deg, #d30c0cde 0%, #a10909de 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* Para Firefox */
+  background-clip: text;
+  color: transparent;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 8px rgba(255, 254, 254, 0.25);
+  animation: gradientShift 4s ease infinite;
+  user-select: none;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Sección: ¿Por qué elegirnos? */
+.cc-elegir-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.cc-elegir-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.cc-elegir-card {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  padding: 2.5rem;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border: 1px solid #333;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cc-elegir-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(178, 34, 34, 0.2);
+}
+
+.cc-elegir-card h3 {
+  color: var(--color-red);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.cc-elegir-card p {
+  color: var(--color-gray-light);
+  line-height: 1.6;
+}
+
+/* Sección: Nosotros */
+#nosotros {
+  max-width: 800px;
+  margin: 4rem auto;
+  padding: 0 2rem;
+  text-align: center;
+  color: var(--color-gray-light);
+}
+
+#nosotros p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+/* Footer */
+.footer {
+  background-color: #0a0a0a;
+  color: var(--color-gray-light);
+  margin-top: 4rem;
+}
+
+.footer-top {
+  padding: 3rem 0 2rem;
+}
+
+.linea-superior {
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--color-red) 50%, transparent 100%);
+  margin-bottom: 3rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.footer-titulo {
+  color: var(--color-white);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.redes-iconos {
+  display: flex;
+  gap: 1rem;
+}
+
+.redes-iconos a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: #333;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.redes-iconos a:hover {
+  background-color: var(--color-red);
+}
+
+.redes-iconos img {
+  width: 20px;
+  height: 20px;
+}
+
+.footer-mapa iframe {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.botones {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-mapa,
+.btn-waze {
+  padding: 0.8rem 1.5rem;
+  background-color: #333;
+  color: var(--color-white);
+  text-decoration: none;
+  border-radius: 25px;
+  transition: background-color 0.3s ease;
+  font-weight: 500;
+}
+
+.btn-mapa:hover,
+.btn-waze:hover {
+  background-color: var(--color-red);
+}
+
+.linea-inferior {
+  border: none;
+  height: 1px;
+  background-color: #333;
+  margin: 2rem 0;
+}
+
+.footer-creditos {
+  text-align: center;
+  padding: 1.5rem 2rem;
+  color: #666;
+}
+
+.footer-creditos a {
+  color: var(--color-red);
+  text-decoration: none;
+}
+
+.footer-creditos a:hover {
+  text-decoration: underline;
+}
+
+/* Chatbot */
+.chatbot {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25D366;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1000;
+}
+
+.chatbot:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4);
+}
+
+.chatbot svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* Overlay para menú móvil */
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    height: 100vh;
+    background-color: #111;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 5rem;
+    transition: right 0.3s ease;
+    z-index: 1001;
+  }
+
+  nav.open {
+    right: 0;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  nav a {
+    font-size: 1.2rem;
+    padding: 1rem 2rem;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+    letter-spacing: 2px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    letter-spacing: 3px;
+    margin: 2rem 0 1rem;
+  }
+
+  .cc-elegir-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .cc-elegir-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .botones {
+    justify-content: center;
+  }
+
+  .chatbot {
+    bottom: 15px;
+    right: 15px;
+    padding: 12px;
+  }
+
+  .chatbot svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Cursor typing blink */
+@keyframes blink {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
+
+/* Ripple effect */
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.btn-primary,
+.primary {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+  border-radius: 4px;
+}
+
+.btn-primary:focus,
+.primary:focus {
+  outline: none;
+  box-shadow: 0 0 8px #b22222dd;
+}
+
+.btn-primary span.ripple,
+.primary span.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+  background: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+
+/* Logo glitch */
+.logo-text .main.glitch {
+  position: relative;
+  color: #b22222;
+  text-shadow:
+    2px 0 red,
+    -2px 0 cyan;
+  clip-path: polygon(0 2%, 100% 2%, 100% 8%, 0 8%);
+  animation: glitch-anim 0.15s ease-in-out;
+}
+
+@keyframes glitch-anim {
+  0% {
+    clip-path: polygon(0 2%, 100% 2%, 100% 8%, 0 8%);
+    transform: translate(0);
+  }
+  50% {
+    clip-path: polygon(0 10%, 100% 10%, 100% 14%, 0 14%);
+    transform: translate(-2px, -1px);
+  }
+  100% {
+    clip-path: polygon(0 2%, 100% 2%, 100% 8%, 0 8%);
+    transform: translate(0);
+  }
+}
+
+/* Critical CSS for above-the-fold content */
+.critical {
+  /* Ensure critical elements are visible immediately */
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Preload critical resources */
+.preload {
+  font-display: swap;
+}
+
+/* Optimize animations for performance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
